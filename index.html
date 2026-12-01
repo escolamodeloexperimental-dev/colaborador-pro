@@ -33,7 +33,7 @@
       z-index: 50;
       box-shadow: 0 2px 10px rgba(0,0,0,0.25);
     }
-    .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; }
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand-icon {
       width: 34px; height: 34px; border-radius: 10px; background: rgba(13,148,136,0.2);
@@ -45,7 +45,7 @@
     .dot.ok { background: #22c55e; }
     .dot.err { background: #ef4444; }
 
-    .header-actions { display: flex; gap: 6px; align-items: center; }
+    .header-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
     .btn-icon {
       background: #1e293b; color: #e2e8f0; border: 1px solid #334155;
       padding: 7px 10px; border-radius: 8px; font-size: 12px; cursor: pointer; font-weight: 600;
@@ -147,6 +147,18 @@
     .btn-sec { background: #f1f5f9; color: #334155; border: none; padding: 10px 14px; border-radius: 10px; font-weight: 600; cursor: pointer; }
     .btn-dark { background: var(--bg-dark); color: #fff; border: none; padding: 10px 16px; border-radius: 10px; font-weight: 600; cursor: pointer; }
 
+    /* Modal Institucional */
+    #modalSobre { z-index: 150; }
+    .sobre-box { max-width: 520px; max-height: 85vh; overflow-y: auto; }
+    .sobre-card {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px;
+      padding: 13px; margin-bottom: 12px;
+    }
+    .sobre-card h3 { font-size: 14px; color: var(--primary-dark); margin-bottom: 6px; }
+    .sobre-card p { font-size: 13px; color: #334155; margin-bottom: 8px; line-height: 1.45; }
+    .sobre-card p:last-child { margin-bottom: 0; }
+    .sobre-card ul { font-size: 12.5px; color: #334155; padding-left: 18px; line-height: 1.5; }
+
     .hidden { display: none !important; }
     .toast {
       position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
@@ -170,6 +182,7 @@
         </div>
       </div>
       <div class="header-actions">
+        <button class="btn-icon" onclick="abrirModalSobre()" title="Sobre o Projeto">ℹ️ Sobre</button>
         <button class="btn-icon" onclick="carregarDados()">↻ Atualizar</button>
         <button class="btn-icon" onclick="abrirModalUrl()" title="Configurar URL">⚙️</button>
       </div>
@@ -221,7 +234,6 @@
           </div>
         </div>
         <div class="grid-2">
-          <!-- Campo de valor visível apenas para Gestor -->
           <div id="wrapValorGestor" class="field hidden">
             <label id="labelValorGestor">Valor/Hora (R$)</label>
             <input type="number" id="tValorManual" step="0.01" placeholder="Auto" />
@@ -427,8 +439,52 @@
         <input type="password" id="loginInputPin" inputmode="numeric" placeholder="Digite seu PIN (ou deixe vazio se sem senha)" />
       </div>
       <div id="loginErrorMsg" style="color:#dc2626;font-size:12px;font-weight:600;margin-top:4px;" class="hidden"></div>
-      <div class="modal-actions">
+      <div class="modal-actions" style="flex-direction:column; gap:8px;">
         <button class="btn-dark" style="width:100%;" onclick="realizarLogin()">Entrar no Aplicativo</button>
+        <button class="btn-sec" style="width:100%;" onclick="abrirModalSobre()">ℹ️ Conhecer o Projeto e Arquitetura</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: SOBRE O PROJETO, ARQUITETURA E AUTOR -->
+  <div id="modalSobre" class="modal-backdrop hidden" onclick="if(event.target===this) fecharModalSobre()">
+    <div class="modal-box sobre-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h2 style="margin:0;">🛡️ Colaborador Pro</h2>
+        <button class="btn-sec" style="padding:6px 10px;" onclick="fecharModalSobre()">✕</button>
+      </div>
+
+      <div class="sobre-card">
+        <h3>📋 Sobre o Projeto</h3>
+        <p>
+          O <strong>Colaborador Pro</strong> nasceu de uma necessidade real e cotidiana: unificar, digitalizar e dar transparência à rotina de cuidados assistenciais e à gestão de escalas e plantões, substituindo anotações manuais em cadernos por uma interface ágil acessível diretamente pelo navegador do smartphone.
+        </p>
+        <p>
+          <strong>Idealização e Parceria:</strong> Este projeto é fruto da idealização, visão de produto e arquitetura funcional de <strong>Claudio</strong>, desenvolvida em parceria técnica com a <strong>Inteligência Artificial (Gemini)</strong> na engenharia de software e codificação.
+        </p>
+      </div>
+
+      <div class="sobre-card">
+        <h3>🏗️ Arquitetura Técnica</h3>
+        <ul>
+          <li><strong>Frontend (PWA):</strong> HTML5, CSS3 e Vanilla JS hospedados no GitHub Pages, com interface responsiva adaptativa por perfil (RBAC) e persistência local de sessão.</li>
+          <li><strong>Backend & Segurança:</strong> API REST em Google Apps Script com autenticação via PIN, controle de concorrência (<code>LockService</code>) e sanitização de dados.</li>
+          <li><strong>Banco de Dados Relacional:</strong> Google Sheets estruturado por domínios operacionais (Turnos, Remédios, Nutrição e Saúde Diária), financeiros e cadastrais.</li>
+        </ul>
+      </div>
+
+      <div class="sobre-card" style="margin-bottom:0;">
+        <h3>👤 Sobre o Autor</h3>
+        <p>
+          <strong>Claudio</strong> — Idealizador, Gestor de Projetos e Entusiasta de Tecnologia & Inteligência Artificial Aplicada.
+        </p>
+        <p>
+          Focado na resolução de problemas reais por meio da tecnologia, une visão prática de gestão ao uso estratégico de IA generativa para criar soluções digitais nas áreas de saúde assistencial e educação (como a <em>EME – Escola Modelo Experimental</em>).
+        </p>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-dark" style="width:100%;" onclick="fecharModalSobre()">Fechar</button>
       </div>
     </div>
   </div>
@@ -489,6 +545,12 @@
     function fecharModalUrl() {
       document.getElementById("modalUrl").classList.add("hidden");
     }
+    function abrirModalSobre() {
+      document.getElementById("modalSobre").classList.remove("hidden");
+    }
+    function fecharModalSobre() {
+      document.getElementById("modalSobre").classList.add("hidden");
+    }
     function salvarUrl() {
       const url = document.getElementById("inputScriptUrl").value.trim();
       if (!url.includes("/exec")) {
@@ -547,7 +609,6 @@
     }
 
     function verificarSessao() {
-      // Popula select do modal de login
       const sel = document.getElementById("loginSelectUser");
       sel.innerHTML = state.colaboradores.map(c => `<option value="${c.nome}">${c.nome}</option>`).join("");
 
@@ -556,7 +617,6 @@
         return;
       }
 
-      // Atualiza dados do usuário logado com base na planilha atual
       const atualizado = state.colaboradores.find(c => c.nome === state.currentUser.nome);
       if (!atualizado) {
         logout();
@@ -616,14 +676,12 @@
       document.getElementById("loggedUserRole").textContent = user.perfil;
 
       if (isGestor()) {
-        // Gestor vê seletor de equipe, painel financeiro e campo de valor
         document.getElementById("cardSeletorEquipe").classList.remove("hidden");
         document.getElementById("cardFinanceiroGestor").classList.remove("hidden");
         document.getElementById("wrapValorGestor").classList.remove("hidden");
         document.getElementById("wrapNotasTurno").style.gridColumn = "span 1";
         if (!state.selectedColab) state.selectedColab = user.nome;
       } else {
-        // Colaborador: travado no próprio nome e sem painel financeiro
         state.selectedColab = user.nome;
         document.getElementById("cardSeletorEquipe").classList.add("hidden");
         document.getElementById("cardFinanceiroGestor").classList.add("hidden");
@@ -677,7 +735,6 @@
     function renderTurnos() {
       const gestor = isGestor();
 
-      // 1. Painel A Pagar (somente Gestor)
       if (gestor) {
         const pendentesMap = {};
         let totalGeral = 0;
@@ -708,7 +765,6 @@
         }
       }
 
-      // 2. Lista de Últimos Plantões (Gestor vê todos com valores; Colaborador vê só os seus)
       const turnosFiltrados = gestor
         ? state.turnos.slice(0, 20)
         : state.turnos.filter(t => t.colaborador === state.currentUser.nome).slice(0, 20);
@@ -783,9 +839,6 @@
       }).join("") || `<div class="item-sub">Nenhum registro de saúde.</div>`;
     }
 
-    // ==========================================
-    // AÇÕES DE ENVIO
-    // ==========================================
     async function salvarTurno() {
       const colab = isGestor() ? state.selectedColab : state.currentUser.nome;
       if (!colab) return alert("Selecione um colaborador.");
