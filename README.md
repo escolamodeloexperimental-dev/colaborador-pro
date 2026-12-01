@@ -1,29 +1,50 @@
-# Colaborador Pro
+# 🛡️ Colaborador Pro
 
-O **Colaborador Pro** é um aplicativo web responsivo desenvolvido para gestão de escalas, controle de turnos, registro de ponto e diário de bordo para acompanhamento de colaboradoras e cuidadoras.
+O **Colaborador Pro** é um aplicativo web responsivo (PWA) desenvolvido para gestão assistencial, controle de turnos, registro de ponto, acompanhamento clínico e diário de bordo para equipes de cuidadoras e familiares.
 
 ---
 
-## 🎯 Objetivos do Aplicativo
+## 📋 Sobre o Projeto
 
-- **Gestão de Escalas:** Organização visual de turnos e folgas.
-- **Registro de Ponto:** Marcação simplificada de entrada, saída e horas extras.
-- **Diário de Bordo:** Registro diário de rotinas, medicações e ocorrências.
-- **Multiplataforma:** Interface otimizada para acesso em smartphones, tablets e computadores.
+Nascido de uma necessidade real do cotidiano, o **Colaborador Pro** substitui anotações manuais em cadernos e lançamentos dispersos por uma plataforma centralizada, ágil e acessível diretamente pelo navegador do smartphone.
+
+### 🎯 Objetivos e Funcionalidades Entregues
+- **Registro de Ponto e Turnos:** Marcação simplificada de entrada e saída com cálculo automático de duração, regras flexíveis de remuneração (`Hora`, `Fixo_Plantao` ou `Sem_Valor`) e painel financeiro de baixas e pagamentos.
+- **Diário Assistencial Integrado (3 Módulos Clínicos):**
+  - **💊 Remédios:** Atalhos rápidos para medicações cadastradas e histórico cronológico de administração.
+  - **🍽️ Nutrição:** Registro de refeições, descrição alimentar e nível de aceitação.
+  - **🩺 Saúde Diária:** Acompanhamento de pressão arterial (sistólica/diastólica), temperatura, glicemia, eliminações fisiológicas e notas clínicas.
+- **Segurança e Privacidade (Controle de Acesso por Perfis):** Autenticação via PIN individual com segregação dinâmica de interface — o perfil **Gestor** administra toda a equipe e o módulo financeiro, enquanto o perfil **Colaborador** visualiza apenas seus próprios plantões e colabora nos registros assistenciais compartilhados.
+- **Multiplataforma:** Interface responsiva otimizada para smartphones, tablets e computadores.
+
+### Idealização e Parceria de Desenvolvimento
+Este projeto é fruto da **idealização, arquitetura funcional e visão de produto de Claudio**, desenvolvido em parceria técnica com a **Inteligência Artificial (Gemini)**, que atuou na engenharia de software, estruturação do backend e codificação da interface.
 
 ---
 
 ## 🛠️ Arquitetura Técnica
 
-- **Front-end:** Interface Web Responsiva (HTML5 / CSS3 / JavaScript)
-- **Hospedagem:** GitHub Pages
-- **Banco de Dados / Backend:** Integração via APIs (Google Sheets / Google Apps Script)
+O sistema opera sob uma arquitetura *serverless* leve, resiliente e de custo zero de hospedagem, integrando o ecossistema Google a uma interface web progressiva:
 
----
-
-## 📌 Roadmap de Desenvolvimento
-
-- [x] Definição de escopo e arquitetura
-- [ ] Prototipagem das telas (Mobile & Desktop)
-- [ ] Desenvolvimento da interface de registro
-- [ ] Integração com banco de dados
+```text
++-----------------------------------+
+|      Frontend (PWA / Mobile)      |
+|   HTML5 + CSS3 + Vanilla JS       |
+|   Hospedado via GitHub Pages      |
++-----------------+-----------------+
+                  |
+                  | HTTPS / JSON (Fetch API)
+                  v
++-----------------------------------+
+|     Backend & Regras de Negócio   |
+|       Google Apps Script          |
+|   Autenticação PIN & LockService  |
++-----------------+-----------------+
+                  |
+                  | Leitura / Escrita Estruturada
+                  v
++-----------------------------------+
+|       Banco de Dados Relacional   |
+|          Google Sheets            |
+|  (DB_Gestao_Colaborador_Pro_app)  |
++-----------------------------------+
